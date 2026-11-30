@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#005A39" />
+  <title>МИ ДЕКОР — Готовность тиража 27/28</title>
+  <meta name="description" content="Статус готовности печатного тиража каталога новогоднего оформления МИ ДЕКОР 27/28" />
+  <meta property="og:title" content="МИ ДЕКОР — Готовность тиража 27/28" />
+  <meta property="og:description" content="Ювелирная ручная пересборка тиража · обновление в реальном времени" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "MDC Display";
+      src: url("../fonts/Zangezi08_Trial-SemiLightItalic.otf") format("opentype");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      --pine: #005A39;
+      --pine-hover: #006B44;
+      --pine-deep: #003D26;
+      --ink: #0B291E;
+      --muted: #4C665B;
+      --ivory: #FBFAF6;
+      --ivory-inset: #F3EFE6;
+      --gold: #D9AE77;
+      --gold-border: rgba(217, 174, 119, 0.54);
+      --gold-deep: #8C6330;
+      --danger: #9E2A2B;
+    }
+
+    ::selection {
+      background: rgba(217, 174, 119, 0.32);
+      color: var(--ink);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      min-height: 100dvh;
+      background-color: var(--pine);
+      color: var(--ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)) 10px;
+      user-select: none;
+    }
+
+    @media (min-width: 680px) {
+      body {
+        padding: 28px;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--pine);
+      outline-offset: 2px;
+    }
+
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Mobile-first Cover Sheet */
+    .cover-sheet {
+      width: 100%;
+      max-width: 460px;
+      margin: auto;
+      background: var(--ivory);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 20px 52px rgba(0, 22, 14, 0.44), 0 2px 8px rgba(0, 22, 14, 0.2);
+      padding: 20px 18px 18px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .cover-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(217, 174, 119, 0.28);
+      pointer-events: none;
+    }
+
+    @media (min-width: 720px) {
+      .cover-sheet {
+        max-width: 800px;
+        padding: 40px 48px 34px;
+      }
+      .cover-sheet::before {
+        inset: 8px;
+      }
+    }
+
+    .crest-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .crest-wrap img {
+      height: 29px;
+      width: auto;
+      display: block;
+    }
+
+    @media (min-width: 720px) {
+      .crest-wrap {
+        margin-bottom: 24px;
+      }
+      .crest-wrap img {
+        height: 38px;
+      }
+    }
+
+    .title-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .title-wrap img {
+      width: min(94%, 315px);
+      height: auto;
+      display: block;
+    }
+
+    @media (min-width: 720px) {
+      .title-wrap {
+        margin-bottom: 26px;
+      }
+      .title-wrap img {
+        width: min(100%, 420px);
+      }
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold-border) 15%, var(--gold-border) 85%, transparent 100%);
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .divider {
+        margin-bottom: 28px;
+      }
+    }
+
+    /* Mobile-first stacked layout; 2-column on wide screens */
+    .ledger {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .ledger {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    .status-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--pine);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pine);
+      box-shadow: 0 0 0 3px rgba(0, 90, 57, 0.14);
+      animation: pulseDot 2.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.42; transform: scale(0.86); }
+    }
+
+    .count-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .count-numbers {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+
+    .big-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 62px;
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      color: var(--pine);
+      display: inline-block;
+    }
+
+    @media (min-width: 720px) {
+      .big-number {
+        font-size: 78px;
+      }
+    }
+
+    .goal-suffix {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .toast-pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold-deep);
+      background: rgba(217, 174, 119, 0.18);
+      border: 1px solid var(--gold-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--ivory-inset);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      border: 1px solid rgba(0, 90, 57, 0.11);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 33%;
+      background: linear-gradient(90deg, var(--pine) 0%, #0A754E 70%, var(--gold) 100%);
+      border-radius: 999px;
+      transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .progress-meta span:last-child {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* 10x6 Edition Spine Grid */
+    .matrix-panel {
+      background: var(--ivory-inset);
+      border: 1px solid rgba(217, 174, 119, 0.42);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .matrix-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .matrix-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .spine-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+    }
+
+    .spine-cell {
+      height: 15px;
+      border-radius: 2.5px;
+      background: rgba(251, 250, 246, 0.88);
+      border: 1px solid rgba(0, 90, 57, 0.15);
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+
+    @media (min-width: 720px) {
+      .spine-cell {
+        height: 17px;
+      }
+    }
+
+    .spine-cell.done {
+      background: var(--pine);
+      border-color: var(--pine);
+    }
+
+    .spine-cell.tenth {
+      background: var(--gold);
+      border-color: #C2955B;
+    }
+
+    /* Operator Deck (shown only with ?edit=kd27) */
+    .operator-deck {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(217, 174, 119, 0.32);
+    }
+
+    body.is-operator .operator-deck {
+      display: block;
+    }
+
+    .primary-tap-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 15px 20px;
+      background: var(--pine);
+      color: var(--ivory);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 8px 20px rgba(0, 90, 57, 0.22);
+      transition: background 140ms ease, transform 90ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .primary-tap-btn:hover {
+      background: var(--pine-hover);
+    }
+
+    .primary-tap-btn:active {
+      transform: scale(0.972);
+      background: var(--pine-deep);
+    }
+
+    .op-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .op-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--ivory-inset);
+      border: 1px solid rgba(0, 90, 57, 0.16);
+      border-radius: 7px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--pine);
+      background: #ECE6D8;
+    }
+
+    .tool-btn.danger:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .goal-edit {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .goal-edit input {
+      width: 50px;
+      min-height: 36px;
+      padding: 4px 6px;
+      font-size: 13px;
+      text-align: center;
+      color: var(--ink);
+      background: var(--ivory-inset);
+      border: 1px solid rgba(0, 90, 57, 0.18);
+      border-radius: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pace-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cover-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(217, 174, 119, 0.28);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.55;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      color: var(--pine);
+    }
+
+    @media (min-width: 720px) {
+      .cover-footer {
+        margin-top: 28px;
+        padding-top: 16px;
+        font-size: 10.5px;
+        font-weight: 300;
+        line-height: 1.65;
+        letter-spacing: 0.075em;
+      }
+    }
+
+    .cover-footer p {
+      max-width: 60ch;
+      margin: 0 auto;
+      text-wrap: balance;
+    }
+
+    @keyframes popNumber {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.13); }
+      72% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+
+    .pop-anim {
+      animation: popNumber 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    svg.icon {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+
+  <main class="cover-sheet">
+    <div class="crest-wrap">
+      <img src="./medecor-crest.svg" alt="МИ ДЕКОР — Фитодизайн, флористика, декор" />
+    </div>
+
+    <div class="title-wrap">
+      <img src="./medecor-title.svg" alt="Каталог Новогоднего Оформления 27/28" />
+    </div>
+
+    <div class="divider"></div>
+
+    <section class="ledger" aria-label="Статус готовности тиража">
+      <!-- Counter & Controls -->
+      <div>
+        <div class="status-line">
+          <span class="live-indicator">
+            <span class="live-dot"></span>
+            <span id="statusText">Готовность тиража · онлайн</span>
+          </span>
+          <span id="updatedAgo">Онлайн</span>
+        </div>
+
+        <div class="count-row">
+          <div class="count-numbers">
+            <span id="countDisplay" class="big-number">20</span>
+            <span id="goalSuffix" class="goal-suffix">из 60 экз.</span>
+          </div>
+          <span id="toastPill" class="toast-pill">Обновлено</span>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" id="progressBarWrap">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="pctText">Готово 33%</span>
+          <span id="remainingText">Осталось: 40 экз.</span>
+        </div>
+
+        <!-- Operator Controls (visible only with ?edit=kd27) -->
+        <div class="operator-deck" id="operatorDeck">
+          <button id="plusBtn" type="button" class="primary-tap-btn">
+            <svg class="icon" style="width:18px;height:18px;stroke-width:2" viewBox="0 0 24 24">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Экземпляр готов (+1)</span>
+          </button>
+
+          <div class="op-toolbar">
+            <div class="op-group">
+              <button id="soundBtn" type="button" class="tool-btn" title="Звуковой отклик">
+                <svg id="soundIconOn" class="icon" viewBox="0 0 24 24">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+                <svg id="soundIconOff" class="icon" style="display:none" viewBox="0 0 24 24">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                  <path d="M23 9l-6 6M17 9l6 6" />
+                </svg>
+                <span id="soundLabel">Звук</span>
+              </button>
+
+              <button id="minusBtn" type="button" class="tool-btn" title="Отменить случайное нажатие">
+                <span>−1</span>
+              </button>
+
+              <label class="goal-edit">
+                <span>Тираж:</span>
+                <input id="goalInput" type="number" min="1" max="999" value="60" />
+              </label>
+            </div>
+
+            <div class="op-group">
+              <button id="shareBtn" type="button" class="tool-btn" title="Скопировать гостевую ссылку без кнопок">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+                <span id="shareLabel">Ссылка зрителя</span>
+              </button>
+
+              <button id="resetBtn" type="button" class="tool-btn danger">
+                <span>Сброс</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pace-row">
+            <span id="lastLap">Последний: —</span>
+            <span id="avgPace">Средний темп: —</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10x6 Visual Edition Grid -->
+      <div class="matrix-panel">
+        <div class="matrix-header">
+          <span>Карта тиража</span>
+          <span class="matrix-legend">
+            <span><i class="legend-swatch" style="background:var(--pine)"></i>готов</span>
+            <span><i class="legend-swatch" style="background:var(--gold)"></i>десяток</span>
+          </span>
+        </div>
+        <div id="spineGrid" class="spine-grid"></div>
+      </div>
+    </section>
+
+    <footer class="cover-footer">
+      <p>
+        Всё оказалось не так просто, как мы думали:
+        это скорее ювелирная ручная пересборка с подгонкой каждого листа до долей миллиметра,
+        чем быстрый ритмичный процесс замены — поэтому счётчик движется неспешно, экземпляр за экземпляром
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const CHANNEL = 'kd_mdc27_live_v2_9f83a';
+      const SYNC_URL = 'https://ntfy.sh/' + CHANNEL;
+      const params = new URLSearchParams(window.location.search);
+      const editKey = params.get('edit') || '';
+      const isOperator = editKey === 'kd27';
+      if (isOperator) {
+        document.body.classList.add('is-operator');
+      }
+
+      const PREF_KEY = 'kd_medecor_prefs_v2';
+      const STATE_BACKUP_KEY = 'kd_medecor_state_backup_v2';
+      let soundEnabled = true;
+      try {
+        const p = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+        if (typeof p.sound === 'boolean') soundEnabled = p.sound;
+      } catch (_) {}
+
+      let state = {
+        seq: 1,
+        count: 20,
+        goal: 60,
+        updatedAt: 1796082742000,
+        timestamps: [],
+        lapsMs: []
+      };
+
+      function isNewer(candidate, current) {
+        const cSeq = candidate.seq || 0;
+        const sSeq = current.seq || 0;
+        if (cSeq !== sSeq) return cSeq > sSeq;
+        return (candidate.updatedAt || 0) > (current.updatedAt || 0);
+      }
+
+      // Load local backup if fresher
+      try {
+        const localSaved = JSON.parse(localStorage.getItem(STATE_BACKUP_KEY) || 'null');
+        if (localSaved && typeof localSaved.count === 'number' && isNewer(localSaved, state)) {
+          state = localSaved;
+        }
+      } catch (_) {}
+
+      function backupLocally() {
+        try {
+          localStorage.setItem(STATE_BACKUP_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      const countEl = document.getElementById('countDisplay');
+      const goalSuffix = document.getElementById('goalSuffix');
+      const progressFill = document.getElementById('progressFill');
+      const progressBarWrap = document.getElementById('progressBarWrap');
+      const pctText = document.getElementById('pctText');
+      const remainingText = document.getElementById('remainingText');
+      const statusText = document.getElementById('statusText');
+      const updatedAgo = document.getElementById('updatedAgo');
+      const spineGrid = document.getElementById('spineGrid');
+      const toastPill = document.getElementById('toastPill');
+
+      const plusBtn = document.getElementById('plusBtn');
+      const minusBtn = document.getElementById('minusBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const goalInput = document.getElementById('goalInput');
+      const soundBtn = document.getElementById('soundBtn');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+      const soundLabel = document.getElementById('soundLabel');
+      const shareBtn = document.getElementById('shareBtn');
+      const shareLabel = document.getElementById('shareLabel');
+      const lastLapEl = document.getElementById('lastLap');
+      const avgPaceEl = document.getElementById('avgPace');
+
+      const canvas = document.getElementById('fx');
+      const ctx = canvas.getContext('2d');
+      let audioCtx = null;
+      let resetTimer = null;
+
+      function playChime(count) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const isTen = count > 0 && count % 10 === 0;
+          const isFive = count > 0 && count % 5 === 0;
+          const notes = isTen
+            ? [523.25, 659.25, 783.99, 1046.5]
+            : isFive
+            ? [523.25, 659.25, 783.99]
+            : [587.33, 880.0];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = idx === 0 ? 'triangle' : 'sine';
+            const t0 = now + idx * 0.055;
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.exponentialRampToValueAtTime(isTen ? 0.16 : 0.11, t0 + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + (isTen ? 0.45 : 0.25));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.48);
+          });
+        } catch (_) {}
+      }
+
+      let particles = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function spawnBurst(x, y, big) {
+        const palette = ['#D9AE77', '#005A39', '#C2955B', '#0F8A5F', '#EAD2AC'];
+        const count = big ? 42 : 20;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = (big ? 3.1 : 2.0) + Math.random() * (big ? 4.8 : 3.0);
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (big ? 1.8 : 1.1),
+            size: 3 + Math.random() * 3.2,
+            color: palette[i % palette.length],
+            life: 1,
+            decay: 0.021 + Math.random() * 0.016
+          });
+        }
+        if (!rafId) animateParticles();
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.15;
+          p.vx *= 0.985;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        }
+        ctx.globalAlpha = 1;
+        rafId = particles.length > 0 ? requestAnimationFrame(animateParticles) : null;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastPill.textContent = msg;
+        toastPill.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastPill.classList.remove('show'), 2600);
+      }
+
+      function fmtDuration(ms) {
+        const totalSec = Math.round(ms / 1000);
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return m === 0 ? s + ' сек' : m + ' мин ' + String(s).padStart(2, '0') + ' с';
+      }
+
+      function fmtRelative(ts) {
+        if (!ts) return 'Онлайн';
+        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diffSec < 15) return 'Обновлено только что';
+        if (diffSec < 60) return 'Обновлено ' + diffSec + ' сек назад';
+        const m = Math.floor(diffSec / 60);
+        if (m < 60) return 'Обновлено ' + m + ' мин назад';
+        const h = Math.floor(m / 60);
+        return 'Обновлено ' + h + ' ч назад';
+      }
+
+      function render(popAnim) {
+        const goal = Math.max(1, state.goal || 60);
+        const count = Math.max(0, state.count || 0);
+        const pct = Math.min(100, Math.round((count / goal) * 100));
+        const rawPct = Math.round((count / goal) * 100);
+
+        countEl.textContent = count;
+        if (popAnim) {
+          countEl.classList.remove('pop-anim');
+          void countEl.offsetWidth;
+          countEl.classList.add('pop-anim');
+        }
+
+        goalSuffix.textContent = 'из ' + goal + ' экз.';
+        progressFill.style.width = pct + '%';
+        progressBarWrap.setAttribute('aria-valuenow', String(pct));
+        pctText.textContent = 'Готово ' + rawPct + '%';
+
+        const rem = Math.max(0, goal - count);
+        remainingText.textContent = rem > 0 ? 'Осталось: ' + rem + ' экз.' : 'Партия готова';
+        statusText.textContent = count >= goal ? 'Тираж полностью собран' : 'Готовность тиража · в работе';
+        updatedAgo.textContent = fmtRelative(state.updatedAt);
+
+        if (isOperator) {
+          if (document.activeElement !== goalInput) goalInput.value = goal;
+          soundIconOn.style.display = soundEnabled ? 'block' : 'none';
+          soundIconOff.style.display = soundEnabled ? 'none' : 'block';
+          soundLabel.textContent = soundEnabled ? 'Звук' : 'Тихо';
+
+          const validLaps = (state.lapsMs || []).filter(ms => ms > 3000 && ms < 25 * 60 * 1000);
+          if (validLaps.length > 0) {
+            lastLapEl.textContent = 'Последний: ' + fmtDuration(validLaps[validLaps.length - 1]);
+            const recent = validLaps.slice(-8);
+            const avg = recent.reduce((a, b) => a + b, 0) / recent.length;
+            avgPaceEl.textContent = 'Средний темп: ' + fmtDuration(avg);
+          } else {
+            lastLapEl.textContent = 'Последний: —';
+            avgPaceEl.textContent = 'Средний темп: —';
+          }
+        }
+
+        const totalCells = Math.min(150, Math.max(goal, Math.ceil(Math.max(1, count) / 10) * 10));
+        spineGrid.innerHTML = '';
+        const frag = document.createDocumentFragment();
+        for (let i = 1; i <= totalCells; i++) {
+          const cell = document.createElement('div');
+          const done = i <= count;
+          cell.className = 'spine-cell' + (done ? (i % 10 === 0 ? ' tenth' : ' done') : '');
+          cell.title = 'Экземпляр №' + i;
+          frag.appendChild(cell);
+        }
+        spineGrid.appendChild(frag);
+      }
+
+      function applyIncoming(parsed, isRealtimePush) {
+        if (!parsed || typeof parsed.count !== 'number') return;
+        if (!isNewer(parsed, state)) return;
+        const increased = parsed.count > state.count;
+        const changed = parsed.count !== state.count || parsed.goal !== state.goal;
+        state = parsed;
+        backupLocally();
+        if (changed) {
+          render(true);
+          if (isRealtimePush && !isOperator && increased) {
+            const r = countEl.getBoundingClientRect();
+            spawnBurst(r.left + r.width / 2, r.top + r.height / 2, state.count % 10 === 0);
+            showToast('+1 готов!');
+          }
+        } else {
+          updatedAgo.textContent = fmtRelative(state.updatedAt);
+        }
+      }
+
+      async function publishState() {
+        backupLocally();
+        try {
+          const res = await fetch(SYNC_URL, {
+            method: 'POST',
+            body: JSON.stringify(state)
+          });
+          if (!res.ok) showToast('Ошибка синхронизации');
+        } catch (_) {
+          showToast('Нет связи — сохранено локально');
+        }
+      }
+
+      async function pollLatest() {
+        try {
+          const res = await fetch(SYNC_URL + '/json?poll=1&since=all&t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) return;
+          const text = await res.text();
+          const lines = text.trim().split('\n').filter(Boolean);
+          let latestRemote = null;
+          for (let i = lines.length - 1; i >= 0; i--) {
+            try {
+              const ev = JSON.parse(lines[i]);
+              if (ev && ev.event === 'message' && ev.message) {
+                const payload = JSON.parse(ev.message);
+                if (payload && typeof payload.count === 'number') {
+                  latestRemote = payload;
+                  break;
+                }
+              }
+            } catch (_) {}
+          }
+          if (latestRemote) {
+            // If operator has newer local backup (e.g. after 12h expiry), re-seed remote automatically
+            if (isOperator && isNewer(state, latestRemote)) {
+              publishState();
+            } else {
+              applyIncoming(latestRemote, false);
+            }
+          } else if (isOperator) {
+            publishState();
+          }
+        } catch (_) {}
+      }
+
+      // Live Server-Sent Events stream for instant 0.1s mobile updates
+      function connectSSE() {
+        try {
+          const es = new EventSource(SYNC_URL + '/sse');
+          es.onmessage = (ev) => {
+            try {
+              const wrapper = JSON.parse(ev.data);
+              if (wrapper && wrapper.event === 'message' && wrapper.message) {
+                applyIncoming(JSON.parse(wrapper.message), true);
+              }
+            } catch (_) {}
+          };
+          es.onerror = () => {
+            es.close();
+            setTimeout(connectSSE, 6000);
+          };
+        } catch (_) {}
+      }
+
+      if (isOperator) {
+        plusBtn.addEventListener('click', (e) => {
+          const now = Date.now();
+          let faster = false;
+          if (state.timestamps && state.timestamps.length > 0) {
+            const lap = now - state.timestamps[state.timestamps.length - 1];
+            if (lap > 3000 && lap < 25 * 60 * 1000) {
+              const prevValid = (state.lapsMs || []).filter(ms => ms > 3000 && ms < 25 * 60 * 1000);
+              if (prevValid.length > 0 && lap < prevValid[prevValid.length - 1]) faster = true;
+              state.lapsMs = (state.lapsMs || []).concat([lap]).slice(-40);
+            }
+          }
+          state.timestamps = (state.timestamps || []).concat([now]).slice(-40);
+          state.count += 1;
+          state.seq = (state.seq || 1) + 1;
+          state.updatedAt = now;
+
+          if (navigator.vibrate) navigator.vibrate(15);
+          const rect = plusBtn.getBoundingClientRect();
+          const cx = e.clientX || (rect.left + rect.width / 2);
+          const cy = e.clientY || (rect.top + rect.height / 2);
+          spawnBurst(cx, cy, state.count % 5 === 0);
+          playChime(state.count);
+          render(true);
+
+          if (state.count % 10 === 0) showToast('Десяток закрыт: ' + state.count + ' экз.');
+          else if (state.count % 5 === 0) showToast('Пятёрка позади: ' + state.count + ' экз.');
+          else if (faster) showToast('Быстрее предыдущего');
+
+          publishState();
+        });
+
+        minusBtn.addEventListener('click', () => {
+          if (state.count > 0) {
+            state.count -= 1;
+            if (state.lapsMs && state.lapsMs.length > 0) state.lapsMs.pop();
+            state.seq = (state.seq || 1) + 1;
+            state.updatedAt = Date.now();
+            render(false);
+            publishState();
+          }
+        });
+
+        goalInput.addEventListener('change', () => {
+          const val = parseInt(goalInput.value, 10);
+          if (val > 0 && val < 1000) {
+            state.goal = val;
+            state.seq = (state.seq || 1) + 1;
+            state.updatedAt = Date.now();
+            render(false);
+            publishState();
+          }
+        });
+
+        soundBtn.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          try { localStorage.setItem(PREF_KEY, JSON.stringify({ sound: soundEnabled })); } catch (_) {}
+          render(false);
+        });
+
+        shareBtn.addEventListener('click', async () => {
+          const cleanUrl = window.location.origin + window.location.pathname;
+          try {
+            await navigator.clipboard.writeText(cleanUrl);
+            shareLabel.textContent = 'Скопировано!';
+            showToast('Ссылка скопирована');
+            setTimeout(() => { shareLabel.textContent = 'Ссылка зрителя'; }, 2200);
+          } catch (_) {
+            window.prompt('Чистая ссылка для Маши / клиента:', cleanUrl);
+          }
+        });
+
+        resetBtn.addEventListener('click', () => {
+          if (!resetTimer) {
+            resetBtn.textContent = 'Точно 0?';
+            resetTimer = setTimeout(() => {
+              resetBtn.textContent = 'Сброс';
+              resetTimer = null;
+            }, 2500);
+          } else {
+            clearTimeout(resetTimer);
+            resetTimer = null;
+            resetBtn.textContent = 'Сброс';
+            state.count = 0;
+            state.timestamps = [];
+            state.lapsMs = [];
+            state.seq = (state.seq || 1) + 1;
+            state.updatedAt = Date.now();
+            render(false);
+            publishState();
+          }
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (document.activeElement === goalInput) return;
+          if (e.code === 'Space' || e.code === 'Enter') {
+            e.preventDefault();
+            plusBtn.click();
+          }
+        });
+      }
+
+      render(false);
+      pollLatest();
+      connectSSE();
+      setInterval(pollLatest, 10000);
+      setInterval(() => { updatedAgo.textContent = fmtRelative(state.updatedAt); }, 15000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') pollLatest();
+      });
+    })();
+  </script>
+</body>
+</html>

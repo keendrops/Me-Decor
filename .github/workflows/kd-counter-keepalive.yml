@@ -1,0 +1,15 @@
+name: Keep Medecor Counter State Alive
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh latest state TTL on ntfy.sh
+        run: |
+          LAST=$(curl -sf "https://ntfy.sh/kd_mdc27_live_v2_9f83a/json?poll=1&since=all" | tail -n 1 | python3 -c 'import sys,json; d=json.loads(sys.stdin.read()); print(d.get("message",""))' 2>/dev/null || true)
+          if [ -n "$LAST" ]; then
+            curl -sf -X POST "https://ntfy.sh/kd_mdc27_live_v2_9f83a" -H "Title: MDC27" -d "$LAST"
+          fi
