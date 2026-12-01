@@ -11,32 +11,24 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    @font-face {
-      font-family: "MDC Display";
-      src: url("../fonts/Zangezi08_Trial-SemiLightItalic.otf") format("opentype");
-      font-weight: 400;
-      font-style: italic;
-      font-display: swap;
-    }
-
     :root {
       --pine: #005A39;
       --pine-hover: #006B44;
-      --pine-deep: #003D26;
+      --pine-deep: #00442B;
       --ink: #0B291E;
-      --muted: #4C665B;
+      --muted: #536B60;
       --ivory: #FBFAF6;
-      --ivory-inset: #F3EFE6;
+      --ivory-soft: #F2EFE7;
+      --cell-empty: #E7E3D8;
       --gold: #D9AE77;
-      --gold-border: rgba(217, 174, 119, 0.54);
       --gold-deep: #8C6330;
       --danger: #9E2A2B;
     }
 
     ::selection {
-      background: rgba(217, 174, 119, 0.32);
+      background: rgba(217, 174, 119, 0.3);
       color: var(--ink);
     }
 
@@ -52,21 +44,20 @@
       min-height: 100dvh;
       background-color: var(--pine);
       color: var(--ink);
-      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       font-variant-numeric: tabular-nums lining-nums;
     }
 
     body {
       display: flex;
-      justify-content: center;
-      padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)) 10px;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) 12px;
       user-select: none;
     }
 
-    @media (min-width: 680px) {
+    @media (min-width: 720px) {
       body {
-        padding: 28px;
+        padding: 18px;
       }
     }
 
@@ -84,53 +75,50 @@
       z-index: 50;
     }
 
-    /* Mobile-first Cover Sheet */
+    /* Clean flat ivory sheet inside uniform green cover frame — zero extra borders or shadows */
     .cover-sheet {
       width: 100%;
-      max-width: 460px;
-      margin: auto;
+      flex: 1;
       background: var(--ivory);
-      border: 1px solid var(--gold-border);
-      box-shadow: 0 20px 52px rgba(0, 22, 14, 0.44), 0 2px 8px rgba(0, 22, 14, 0.2);
-      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 18px 20px;
       position: relative;
       z-index: 10;
     }
 
-    .cover-sheet::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(217, 174, 119, 0.28);
-      pointer-events: none;
+    @media (min-width: 720px) {
+      .cover-sheet {
+        padding: 36px 48px 32px;
+      }
+    }
+
+    .cover-inner {
+      width: 100%;
+      max-width: 440px;
+      margin: auto 0;
     }
 
     @media (min-width: 720px) {
-      .cover-sheet {
-        max-width: 800px;
-        padding: 40px 48px 34px;
-      }
-      .cover-sheet::before {
-        inset: 8px;
+      .cover-inner {
+        max-width: 740px;
       }
     }
 
     .crest-wrap {
       display: flex;
       justify-content: center;
-      margin-bottom: 14px;
     }
 
     .crest-wrap img {
-      height: 29px;
+      height: 30px;
       width: auto;
       display: block;
     }
 
     @media (min-width: 720px) {
-      .crest-wrap {
-        margin-bottom: 24px;
-      }
       .crest-wrap img {
         height: 38px;
       }
@@ -139,33 +127,21 @@
     .title-wrap {
       display: flex;
       justify-content: center;
-      margin-bottom: 14px;
+      margin: 16px 0 20px;
     }
 
     .title-wrap img {
-      width: min(94%, 315px);
+      width: min(94%, 320px);
       height: auto;
       display: block;
     }
 
     @media (min-width: 720px) {
       .title-wrap {
-        margin-bottom: 26px;
+        margin: 22px 0 30px;
       }
       .title-wrap img {
-        width: min(100%, 420px);
-      }
-    }
-
-    .divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, var(--gold-border) 15%, var(--gold-border) 85%, transparent 100%);
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 720px) {
-      .divider {
-        margin-bottom: 28px;
+        width: min(100%, 440px);
       }
     }
 
@@ -173,14 +149,14 @@
     .ledger {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 18px;
       align-items: center;
     }
 
     @media (min-width: 720px) {
       .ledger {
-        grid-template-columns: 1.15fr 1fr;
-        gap: 36px;
+        grid-template-columns: 1.12fr 1fr;
+        gap: 40px;
       }
     }
 
@@ -191,6 +167,7 @@
       gap: 8px;
       margin-bottom: 8px;
       font-size: 12px;
+      font-weight: 500;
       color: var(--muted);
     }
 
@@ -198,7 +175,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--pine);
     }
 
@@ -207,14 +184,13 @@
       height: 7px;
       border-radius: 50%;
       background: var(--pine);
-      box-shadow: 0 0 0 3px rgba(0, 90, 57, 0.14);
       animation: pulseDot 2.4s ease-in-out infinite;
       flex-shrink: 0;
     }
 
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.86); }
+      50% { opacity: 0.38; transform: scale(0.86); }
     }
 
     .count-row {
@@ -222,20 +198,20 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .count-numbers {
       display: flex;
       align-items: baseline;
-      gap: 9px;
+      gap: 10px;
     }
 
     .big-number {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 62px;
+      font-size: 64px;
       font-weight: 400;
-      line-height: 0.94;
+      line-height: 0.92;
       letter-spacing: -0.03em;
       color: var(--pine);
       display: inline-block;
@@ -250,16 +226,15 @@
     .goal-suffix {
       font-size: 16px;
       color: var(--muted);
-      font-weight: 400;
+      font-weight: 500;
     }
 
     .toast-pill {
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--gold-deep);
-      background: rgba(217, 174, 119, 0.18);
-      border: 1px solid var(--gold-border);
-      padding: 3px 9px;
+      background: rgba(217, 174, 119, 0.2);
+      padding: 4px 10px;
       border-radius: 999px;
       opacity: 0;
       transform: translateY(3px);
@@ -272,20 +247,20 @@
       transform: translateY(0);
     }
 
+    /* Flat solid progress bar — no gradient, no border */
     .progress-track {
       width: 100%;
-      height: 7px;
-      background: var(--ivory-inset);
+      height: 8px;
+      background: var(--cell-empty);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 8px;
-      border: 1px solid rgba(0, 90, 57, 0.11);
+      margin-bottom: 9px;
     }
 
     .progress-fill {
       height: 100%;
       width: 33%;
-      background: linear-gradient(90deg, var(--pine) 0%, #0A754E 70%, var(--gold) 100%);
+      background: var(--pine);
       border-radius: 999px;
       transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -294,21 +269,20 @@
       display: flex;
       justify-content: space-between;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--ink);
     }
 
     .progress-meta span:last-child {
       color: var(--muted);
-      font-weight: 400;
+      font-weight: 500;
     }
 
-    /* 10x6 Edition Spine Grid */
+    /* Clean borderless 10x6 Edition Spine Grid */
     .matrix-panel {
-      background: var(--ivory-inset);
-      border: 1px solid rgba(217, 174, 119, 0.42);
+      background: var(--ivory-soft);
       border-radius: 10px;
-      padding: 13px 14px;
+      padding: 14px 15px;
     }
 
     .matrix-header {
@@ -316,6 +290,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
+      font-weight: 500;
       color: var(--muted);
       margin-bottom: 10px;
     }
@@ -345,9 +320,8 @@
     .spine-cell {
       height: 15px;
       border-radius: 2.5px;
-      background: rgba(251, 250, 246, 0.88);
-      border: 1px solid rgba(0, 90, 57, 0.15);
-      transition: background-color 200ms ease, border-color 200ms ease;
+      background: var(--cell-empty);
+      transition: background-color 200ms ease;
     }
 
     @media (min-width: 720px) {
@@ -358,20 +332,16 @@
 
     .spine-cell.done {
       background: var(--pine);
-      border-color: var(--pine);
     }
 
     .spine-cell.tenth {
       background: var(--gold);
-      border-color: #C2955B;
     }
 
     /* Operator Deck (shown only with ?edit=kd27) */
     .operator-deck {
       display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(217, 174, 119, 0.32);
+      margin-top: 16px;
     }
 
     body.is-operator .operator-deck {
@@ -384,11 +354,12 @@
       padding: 15px 20px;
       background: var(--pine);
       color: var(--ivory);
-      border: 1px solid var(--gold);
+      border: none;
       border-radius: 10px;
-      font-size: 15px;
+      font-family: inherit;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: 0.055em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
       touch-action: manipulation;
@@ -396,7 +367,6 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      box-shadow: 0 8px 20px rgba(0, 90, 57, 0.22);
       transition: background 140ms ease, transform 90ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -405,7 +375,7 @@
     }
 
     .primary-tap-btn:active {
-      transform: scale(0.972);
+      transform: scale(0.975);
       background: var(--pine-deep);
     }
 
@@ -430,25 +400,24 @@
       align-items: center;
       gap: 5px;
       min-height: 36px;
-      padding: 6px 10px;
+      padding: 6px 11px;
+      font-family: inherit;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--ink);
-      background: var(--ivory-inset);
-      border: 1px solid rgba(0, 90, 57, 0.16);
+      background: var(--ivory-soft);
+      border: none;
       border-radius: 7px;
       cursor: pointer;
       touch-action: manipulation;
-      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+      transition: background 140ms ease, color 140ms ease;
     }
 
     .tool-btn:hover {
-      border-color: var(--pine);
-      background: #ECE6D8;
+      background: var(--cell-empty);
     }
 
     .tool-btn.danger:hover {
-      border-color: var(--danger);
       color: var(--danger);
     }
 
@@ -457,6 +426,7 @@
       align-items: center;
       gap: 5px;
       font-size: 12px;
+      font-weight: 500;
       color: var(--muted);
     }
 
@@ -464,11 +434,13 @@
       width: 50px;
       min-height: 36px;
       padding: 4px 6px;
+      font-family: inherit;
       font-size: 13px;
+      font-weight: 600;
       text-align: center;
       color: var(--ink);
-      background: var(--ivory-inset);
-      border: 1px solid rgba(0, 90, 57, 0.18);
+      background: var(--ivory-soft);
+      border: none;
       border-radius: 7px;
       font-variant-numeric: tabular-nums;
     }
@@ -481,13 +453,14 @@
       color: var(--muted);
     }
 
+    /* Bottom caption in Manrope SemiBold (600), uppercase green — matching cover */
     .cover-footer {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(217, 174, 119, 0.28);
+      width: 100%;
+      margin-top: 20px;
       text-align: center;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11px;
-      font-weight: 400;
+      font-weight: 600;
       line-height: 1.55;
       letter-spacing: 0.055em;
       text-transform: uppercase;
@@ -497,16 +470,15 @@
     @media (min-width: 720px) {
       .cover-footer {
         margin-top: 28px;
-        padding-top: 16px;
-        font-size: 10.5px;
-        font-weight: 300;
-        line-height: 1.65;
-        letter-spacing: 0.075em;
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.6;
+        letter-spacing: 0.065em;
       }
     }
 
     .cover-footer p {
-      max-width: 60ch;
+      max-width: 62ch;
       margin: 0 auto;
       text-wrap: balance;
     }
@@ -526,7 +498,7 @@
       width: 14px;
       height: 14px;
       stroke: currentColor;
-      stroke-width: 1.6;
+      stroke-width: 1.7;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -539,109 +511,109 @@
 
   <main class="cover-sheet">
     <div class="crest-wrap">
-      <img src="./medecor-crest.svg" alt="МИ ДЕКОР — Фитодизайн, флористика, декор" />
+      <img src="./medecor-crest.svg?v=2" alt="МИ ДЕКОР — Фитодизайн, флористика, декор" />
     </div>
 
-    <div class="title-wrap">
-      <img src="./medecor-title.svg" alt="Каталог Новогоднего Оформления 27/28" />
+    <div class="cover-inner">
+      <div class="title-wrap">
+        <img src="./medecor-title.svg?v=2" alt="Каталог Новогоднего Оформления 27/28" />
+      </div>
+
+      <section class="ledger" aria-label="Статус готовности тиража">
+        <!-- Counter & Controls -->
+        <div>
+          <div class="status-line">
+            <span class="live-indicator">
+              <span class="live-dot"></span>
+              <span id="statusText">Готовность тиража · в работе</span>
+            </span>
+            <span id="updatedAgo">Онлайн</span>
+          </div>
+
+          <div class="count-row">
+            <div class="count-numbers">
+              <span id="countDisplay" class="big-number">20</span>
+              <span id="goalSuffix" class="goal-suffix">из 60 экз.</span>
+            </div>
+            <span id="toastPill" class="toast-pill">Обновлено</span>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" id="progressBarWrap">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="pctText">Готово 33%</span>
+            <span id="remainingText">Осталось: 40 экз.</span>
+          </div>
+
+          <!-- Operator Controls (visible only with ?edit=kd27) -->
+          <div class="operator-deck" id="operatorDeck">
+            <button id="plusBtn" type="button" class="primary-tap-btn">
+              <svg class="icon" style="width:18px;height:18px;stroke-width:2" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span>Экземпляр готов (+1)</span>
+            </button>
+
+            <div class="op-toolbar">
+              <div class="op-group">
+                <button id="soundBtn" type="button" class="tool-btn" title="Звуковой отклик">
+                  <svg id="soundIconOn" class="icon" viewBox="0 0 24 24">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                  <svg id="soundIconOff" class="icon" style="display:none" viewBox="0 0 24 24">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <path d="M23 9l-6 6M17 9l6 6" />
+                  </svg>
+                  <span id="soundLabel">Звук</span>
+                </button>
+
+                <button id="minusBtn" type="button" class="tool-btn" title="Отменить случайное нажатие">
+                  <span>−1</span>
+                </button>
+
+                <label class="goal-edit">
+                  <span>Тираж:</span>
+                  <input id="goalInput" type="number" min="1" max="999" value="60" />
+                </label>
+              </div>
+
+              <div class="op-group">
+                <button id="shareBtn" type="button" class="tool-btn" title="Скопировать гостевую ссылку без кнопок">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                  </svg>
+                  <span id="shareLabel">Ссылка зрителя</span>
+                </button>
+
+                <button id="resetBtn" type="button" class="tool-btn danger">
+                  <span>Сброс</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pace-row">
+              <span id="lastLap">Последний: —</span>
+              <span id="avgPace">Средний темп: —</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10x6 Visual Edition Grid -->
+        <div class="matrix-panel">
+          <div class="matrix-header">
+            <span>Карта тиража</span>
+            <span class="matrix-legend">
+              <span><i class="legend-swatch" style="background:var(--pine)"></i>готов</span>
+              <span><i class="legend-swatch" style="background:var(--gold)"></i>десяток</span>
+            </span>
+          </div>
+          <div id="spineGrid" class="spine-grid"></div>
+        </div>
+      </section>
     </div>
-
-    <div class="divider"></div>
-
-    <section class="ledger" aria-label="Статус готовности тиража">
-      <!-- Counter & Controls -->
-      <div>
-        <div class="status-line">
-          <span class="live-indicator">
-            <span class="live-dot"></span>
-            <span id="statusText">Готовность тиража · онлайн</span>
-          </span>
-          <span id="updatedAgo">Онлайн</span>
-        </div>
-
-        <div class="count-row">
-          <div class="count-numbers">
-            <span id="countDisplay" class="big-number">20</span>
-            <span id="goalSuffix" class="goal-suffix">из 60 экз.</span>
-          </div>
-          <span id="toastPill" class="toast-pill">Обновлено</span>
-        </div>
-
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" id="progressBarWrap">
-          <div id="progressFill" class="progress-fill"></div>
-        </div>
-        <div class="progress-meta">
-          <span id="pctText">Готово 33%</span>
-          <span id="remainingText">Осталось: 40 экз.</span>
-        </div>
-
-        <!-- Operator Controls (visible only with ?edit=kd27) -->
-        <div class="operator-deck" id="operatorDeck">
-          <button id="plusBtn" type="button" class="primary-tap-btn">
-            <svg class="icon" style="width:18px;height:18px;stroke-width:2" viewBox="0 0 24 24">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-            <span>Экземпляр готов (+1)</span>
-          </button>
-
-          <div class="op-toolbar">
-            <div class="op-group">
-              <button id="soundBtn" type="button" class="tool-btn" title="Звуковой отклик">
-                <svg id="soundIconOn" class="icon" viewBox="0 0 24 24">
-                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                </svg>
-                <svg id="soundIconOff" class="icon" style="display:none" viewBox="0 0 24 24">
-                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                  <path d="M23 9l-6 6M17 9l6 6" />
-                </svg>
-                <span id="soundLabel">Звук</span>
-              </button>
-
-              <button id="minusBtn" type="button" class="tool-btn" title="Отменить случайное нажатие">
-                <span>−1</span>
-              </button>
-
-              <label class="goal-edit">
-                <span>Тираж:</span>
-                <input id="goalInput" type="number" min="1" max="999" value="60" />
-              </label>
-            </div>
-
-            <div class="op-group">
-              <button id="shareBtn" type="button" class="tool-btn" title="Скопировать гостевую ссылку без кнопок">
-                <svg class="icon" viewBox="0 0 24 24">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                </svg>
-                <span id="shareLabel">Ссылка зрителя</span>
-              </button>
-
-              <button id="resetBtn" type="button" class="tool-btn danger">
-                <span>Сброс</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="pace-row">
-            <span id="lastLap">Последний: —</span>
-            <span id="avgPace">Средний темп: —</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 10x6 Visual Edition Grid -->
-      <div class="matrix-panel">
-        <div class="matrix-header">
-          <span>Карта тиража</span>
-          <span class="matrix-legend">
-            <span><i class="legend-swatch" style="background:var(--pine)"></i>готов</span>
-            <span><i class="legend-swatch" style="background:var(--gold)"></i>десяток</span>
-          </span>
-        </div>
-        <div id="spineGrid" class="spine-grid"></div>
-      </div>
-    </section>
 
     <footer class="cover-footer">
       <p>
@@ -687,7 +659,6 @@
         return (candidate.updatedAt || 0) > (current.updatedAt || 0);
       }
 
-      // Load local backup if fresher
       try {
         const localSaved = JSON.parse(localStorage.getItem(STATE_BACKUP_KEY) || 'null');
         if (localSaved && typeof localSaved.count === 'number' && isNewer(localSaved, state)) {
@@ -945,7 +916,6 @@
             } catch (_) {}
           }
           if (latestRemote) {
-            // If operator has newer local backup (e.g. after 12h expiry), re-seed remote automatically
             if (isOperator && isNewer(state, latestRemote)) {
               publishState();
             } else {
@@ -957,7 +927,6 @@
         } catch (_) {}
       }
 
-      // Live Server-Sent Events stream for instant 0.1s mobile updates
       function connectSSE() {
         try {
           const es = new EventSource(SYNC_URL + '/sse');
